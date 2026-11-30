@@ -18,7 +18,7 @@ export default async function VertraegePage() {
       <PageHeader title="Verträge" meta={`${mandate.length} ${mandate.length === 1 ? "Mandat" : "Mandate"}`} />
 
       {mandate.length > 0 && (
-        <div className="mb-6 overflow-x-auto rounded-xl border border-line bg-card shadow-sm">
+        <div className="mb-6 relative overflow-x-auto rounded-xl border border-line bg-card shadow-sm">
           <table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr className="border-b border-line text-left text-muted">

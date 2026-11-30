@@ -28,7 +28,7 @@ export default async function PosteingangPage() {
         meta={`${offen.length} ${offen.length === 1 ? "Aktivität" : "Aktivitäten"} ohne Vorgang`}
       />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <Card title="Noch nicht zugeordnet">
           {mandates.length > 0 && (
             <div className="mb-4">

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Chip, type ChipTone } from "@/features/ui/chip";
 import { useFormAction } from "@/features/ui/use-form-action";
 import { FormMessage, type FormState } from "@/features/ui/form-message";
-import { button, input } from "@/features/ui/styles";
+import { button, inputBase } from "@/features/ui/styles";
 import { SubmitButton } from "@/features/ui/submit-button";
 import { formatCent } from "@/lib/format";
 import { confirmRule, deleteRule } from "./actions";
@@ -76,7 +76,7 @@ export function RuleCard({ rule, staff }: { rule: RuleRow; staff: string[] }) {
           (staff.length > 0 ? (
             <form onSubmit={confirmSubmit} className="flex flex-wrap items-center gap-2">
               <input type="hidden" name="ruleId" value={rule.id} />
-              <select name="person" aria-label="Wer bestätigt?" defaultValue={staff[0]} className={`${input} w-auto`}>
+              <select name="person" aria-label="Wer bestätigt?" defaultValue={staff[0]} className={`${inputBase} w-auto`}>
                 {staff.map((s) => (
                   <option key={s}>{s}</option>
                 ))}

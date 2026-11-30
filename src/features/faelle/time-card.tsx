@@ -31,7 +31,7 @@ export function TimeCard({
   const { state, pending, onSubmit } = useFormAction<FormState>(saveTime, {});
 
   return (
-    <section className="rounded-xl border-2 border-warn-line bg-warn-soft p-5 sm:p-6">
+    <section id="zeit" className="scroll-mt-6 rounded-xl border-2 border-warn-line bg-warn-soft p-5 sm:p-6">
       <h2 className="text-lg font-semibold text-warn">Zeit für diesen Fall eintragen</h2>
       <p className="mt-2 text-sm">{regelText}</p>
       {staff.length === 0 ? (

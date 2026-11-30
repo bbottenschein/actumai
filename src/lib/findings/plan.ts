@@ -4,7 +4,7 @@
  *
  * - „Offene“ Funde (neu, in Prüfung, wartet) werden aktualisiert oder entfernt.
  * - Freigegebene, exportierte, abgerechnete und von Hand verworfene Funde sind eingefroren.
- * - Automatisch verworfene Funde (ohne Positionen) entstehen nur, wenn der Vorgang sonst
+ * - Automatisch verworfene Funde entstehen nur, wenn der Vorgang sonst
  *   keinen Fund hat – etwa Lindenhof 5: „bereits berechnet (Rechnung R-…)“.
  */
 import type { EngineResult, ProposedPosition, Pruefschritt } from "@/lib/engine/types";
@@ -12,7 +12,7 @@ import type { FindingStatus } from "@/lib/db/schema";
 
 export const OPEN_STATUSES: FindingStatus[] = ["neu", "in_pruefung", "wartet"];
 
-export type ExistingFinding = { id: string; status: FindingStatus; positionen: number };
+export type ExistingFinding = { id: string; status: FindingStatus; positionen: number; manuell: boolean };
 
 export type FindingPlan =
   | { type: "nichts" }
@@ -33,7 +33,7 @@ export type FindingPlan =
 
 export function planFinding(existing: ExistingFinding[], result: EngineResult): FindingPlan {
   const open = existing.filter((f) => OPEN_STATUSES.includes(f.status));
-  const autoVerworfen = existing.filter((f) => f.status === "verworfen" && f.positionen === 0);
+  const autoVerworfen = existing.filter((f) => f.status === "verworfen" && !f.manuell);
   const [main, ...weitereOffene] = open;
 
   if (result.kind === "nichts") {

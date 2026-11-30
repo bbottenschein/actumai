@@ -48,7 +48,7 @@ export default async function FallPage({ params }: PageProps<"/faelle/[caseId]">
         meta={`Fall ${fall.id} · offen seit ${formatTagMonat(fall.eroeffnetAm)}${fall.verantwortlich ? ` · ${fall.verantwortlich}` : ""}`}
       />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <Card title="Aktivitäten" aside={`${KATEGORIE_LABEL[fall.kategorie]} · ${quellen} ${quellen === 1 ? "Quelle" : "Quellen"}`}>
           <TimelineView detail={detail} />
         </Card>

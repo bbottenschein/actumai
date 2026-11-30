@@ -1,7 +1,7 @@
 "use client";
 
 import { FormMessage, type FormState } from "@/features/ui/form-message";
-import { button, input } from "@/features/ui/styles";
+import { button, inputBase } from "@/features/ui/styles";
 import { SubmitButton } from "@/features/ui/submit-button";
 import { useFormAction } from "@/features/ui/use-form-action";
 import { assignInbox, createCaseFromSuggestion, setAssignment } from "./actions";
@@ -22,7 +22,7 @@ export function AssignSelect({
   return (
     <form onSubmit={onSubmit} className="mt-2 flex flex-wrap items-center gap-2">
       <input type="hidden" name="activityId" value={activityId} />
-      <select name="ziel" defaultValue={current} aria-label="Zuordnung ändern" className={`${input} w-auto max-w-full py-1.5 text-xs`}>
+      <select name="ziel" defaultValue={current} aria-label="Zuordnung ändern" className={`${inputBase} w-auto max-w-full py-1.5 text-xs`}>
         <optgroup label="Vorgang">
           {options.map((o) => (
             <option key={o.id} value={o.id}>

@@ -9,7 +9,10 @@ export const button = {
   ghost: `${base} px-2 text-muted hover:text-ink`,
 };
 
-export const input =
-  "w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none";
+/** Feld ohne Breitenangabe – für Auswahlfelder neben Knöpfen (`${inputBase} w-auto`). */
+export const inputBase =
+  "rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none";
+
+export const input = `w-full ${inputBase}`;
 
 export const label = "mb-1 block text-sm font-medium text-ink";

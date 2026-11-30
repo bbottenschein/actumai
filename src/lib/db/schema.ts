@@ -203,6 +203,8 @@ export const findings = pgTable("findings", {
   freigegebenAm: timestamp("freigegeben_am", { withTimezone: true }),
   regelVersionen: jsonb("regel_versionen").$type<Record<string, unknown>[]>(),
   verwurfsgrund: text("verwurfsgrund"),
+  /** Von Hand verworfen (Person) – sonst automatisch „bereits berechnet“. */
+  verworfenVon: text("verworfen_von"),
   geoeffnetAm: timestamp("geoeffnet_am", { withTimezone: true }),
   rechnungGestelltAm: timestamp("rechnung_gestellt_am", { withTimezone: true }),
   bezahltAm: timestamp("bezahlt_am", { withTimezone: true }),

@@ -73,6 +73,16 @@ export async function loadEngineInput(caseId: string, tx: Tx | typeof db = db) {
       exportId: x.p.exportId,
     }));
 
+  // Von Hand verworfene wartende Funde: die Zeitregel gilt ebenfalls als erledigt.
+  for (const f of existing) {
+    if (f.status !== "verworfen" || !f.verworfenVon) continue;
+    for (const r of f.regelVersionen ?? []) {
+      if (r.typ === "zeit" && typeof r.ruleKey === "string") {
+        frozen.push({ findingId: f.id, ruleKey: r.ruleKey, typ: "zeit", kategorie: fall.c.kategorie, activityId: null, exportId: null });
+      }
+    }
+  }
+
   const input: EngineInput = {
     fall: {
       id: fall.c.id,
@@ -114,7 +124,12 @@ export async function loadEngineInput(caseId: string, tx: Tx | typeof db = db) {
   for (const x of positions) positionCount.set(x.p.findingId, (positionCount.get(x.p.findingId) ?? 0) + 1);
   return {
     input,
-    existing: existing.map((f) => ({ id: f.id, status: f.status, positionen: positionCount.get(f.id) ?? 0 })),
+    existing: existing.map((f) => ({
+      id: f.id,
+      status: f.status,
+      positionen: positionCount.get(f.id) ?? 0,
+      manuell: f.verworfenVon !== null,
+    })),
   };
 }
 
