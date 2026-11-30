@@ -1,0 +1,64 @@
+"use server";
+
+import { eq, sql } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
+import type { FormState } from "@/features/ui/form-message";
+import { requireSession } from "@/lib/auth/session";
+import { db } from "@/lib/db/client";
+import { DATA_TABLES, settings, staff } from "@/lib/db/schema";
+import { getSettings } from "./queries";
+import { RESET_WORD, staffSchema, verwaltungSchema } from "./validation";
+
+const firstError = (issues: { message: string }[]) => issues[0]?.message ?? "Eingabe ungültig.";
+
+export async function saveVerwaltung(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireSession();
+  const parsed = verwaltungSchema.safeParse({ name: formData.get("name") });
+  if (!parsed.success) return { error: firstError(parsed.error.issues) };
+  await getSettings();
+  await db.update(settings).set({ verwaltungName: parsed.data.name }).where(eq(settings.id, 1));
+  revalidatePath("/", "layout");
+  return { ok: "Gespeichert." };
+}
+
+export async function addStaff(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireSession();
+  const parsed = staffSchema.safeParse({ name: formData.get("name"), rolle: formData.get("rolle") ?? "" });
+  if (!parsed.success) return { error: firstError(parsed.error.issues) };
+  await db.insert(staff).values(parsed.data);
+  revalidatePath("/", "layout");
+  return { ok: `${parsed.data.name} angelegt.` };
+}
+
+export async function updateStaff(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireSession();
+  const id = String(formData.get("id") ?? "");
+  const parsed = staffSchema.safeParse({ name: formData.get("name"), rolle: formData.get("rolle") ?? "" });
+  if (!parsed.success) return { error: firstError(parsed.error.issues) };
+  const updated = await db.update(staff).set(parsed.data).where(eq(staff.id, id)).returning({ id: staff.id });
+  if (updated.length === 0) return { error: "Diese Person gibt es nicht mehr." };
+  revalidatePath("/", "layout");
+  return { ok: "Gespeichert." };
+}
+
+export async function deleteStaff(formData: FormData) {
+  await requireSession();
+  const id = String(formData.get("id") ?? "");
+  await db.delete(staff).where(eq(staff.id, id));
+  revalidatePath("/", "layout");
+}
+
+/** Setzt die App komplett auf leer zurück (alle Daten und Einstellungen). */
+export async function resetAll(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireSession();
+  if (String(formData.get("confirm") ?? "").trim().toUpperCase() !== RESET_WORD) {
+    return { error: `Zum Bestätigen bitte „${RESET_WORD}“ eintippen.` };
+  }
+  await db.transaction(async (tx) => {
+    await tx.execute(sql.raw(`truncate table ${DATA_TABLES.join(", ")} restart identity cascade`));
+    await tx.delete(settings);
+    await tx.insert(settings).values({ id: 1 });
+  });
+  revalidatePath("/", "layout");
+  return { ok: "Alles gelöscht. ActumAI ist wieder leer." };
+}
