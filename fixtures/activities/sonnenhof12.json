@@ -1,0 +1,176 @@
+{
+  "mandat": "1048",
+  "vorgang": {
+    "id": "F-2611-048",
+    "titel": "Leitungswasserschaden Keller",
+    "kategorie": "schaden",
+    "eroeffnet_am": "2026-11-03",
+    "verantwortlich": "M. Huber",
+    "schluesselwoerter": ["Wasserschaden", "Keller", "Leitung", "Installateur"],
+    "schadennummern": ["LW-2026-118833"]
+  },
+  "zeiteintrag": {
+    "person": "M. Huber",
+    "minuten": 228,
+    "kategorie": "schaden",
+    "erfasst_am": "2026-11-05",
+    "notiz": "Koordination, Versicherung, Angebote; ohne Ortstermin und Beirat"
+  },
+  "zusammenfassung": "Geplatzte Steigleitung im Keller, Haus 12. Installateur am 03.11. beauftragt, Schaden der Versicherung gemeldet, Ortstermin am 04.11., außerordentliche Abstimmung mit dem Beirat zur Reparatur.",
+  "aktivitaeten": [
+    {
+      "nr": 1,
+      "zeitpunkt": "2026-11-03T08:42",
+      "quelle": "email",
+      "absender": "Petra Lang (Bewohnerin)",
+      "empfaenger": "DonauHaus Verwaltung",
+      "betreff": "Wasser im Keller",
+      "text": "Guten Morgen, im Keller Sonnenhof 12, Haus 12, steht Wasser. Es kommt offenbar aus der Decke beim Heizungsraum. Die Kellerabteile 3 und 4 sind betroffen. Können Sie bitte schnell jemanden schicken?",
+      "flags": {},
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 2,
+      "zeitpunkt": "2026-11-03T09:15",
+      "quelle": "telefon",
+      "absender": "M. Huber",
+      "empfaenger": "",
+      "betreff": "Telefonnotiz: Installateur beauftragt",
+      "text": "Ticket Sonnenhof 12: Installateurbetrieb Berger telefonisch beauftragt. Leitung im Keller abgesperrt, Wasser läuft nicht mehr nach. Notreparatur heute Nachmittag.",
+      "flags": {},
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 3,
+      "zeitpunkt": "2026-11-03T10:20",
+      "quelle": "email",
+      "absender": "DonauHaus Verwaltung",
+      "empfaenger": "Gebäudeversicherung (Schadenabteilung)",
+      "betreff": "Schadenmeldung LW-2026-118833",
+      "text": "Sehr geehrte Damen und Herren, wir melden einen Leitungswasserschaden im Gemeinschaftseigentum. Unsere Schadennummer: LW-2026-118833. Betroffen ist eine Steigleitung im Untergeschoss. Fotos reichen wir nach.",
+      "flags": {},
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 4,
+      "zeitpunkt": "2026-11-03T13:05",
+      "quelle": "email",
+      "absender": "Gebäudeversicherung (Schadenabteilung)",
+      "empfaenger": "DonauHaus Verwaltung",
+      "betreff": "Ihr Schaden Az. LW-2026-118833 – Unterlagen",
+      "text": "Vielen Dank für Ihre Meldung. Bitte senden Sie uns Fotos des Schadens, den Kostenvoranschlag und, falls vorhanden, das Protokoll eines Ortstermins zu. Bitte geben Sie immer das Aktenzeichen LW-2026-118833 an.",
+      "flags": {},
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 5,
+      "zeitpunkt": "2026-11-03T16:40",
+      "quelle": "email",
+      "absender": "Installateurbetrieb Berger",
+      "empfaenger": "DonauHaus Verwaltung",
+      "betreff": "Kostenvoranschlag Notreparatur Sonnenhof 12",
+      "text": "Anbei unser Kostenvoranschlag für die Notreparatur der Leitung im Keller, Sonnenhof 12: 640,00 € netto. Die Leitung ist provisorisch abgedichtet. Für eine dauerhafte Lösung empfehlen wir den Tausch des Leitungsabschnitts.",
+      "flags": {},
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 6,
+      "zeitpunkt": "2026-11-04T08:10",
+      "quelle": "email",
+      "absender": "DonauHaus Verwaltung",
+      "empfaenger": "Verwaltungsbeirat Sonnenhof 12",
+      "betreff": "Einladung: außerordentliche Abstimmung Wasserschaden",
+      "text": "Liebe Beiratsmitglieder, zum Wasserschaden im Keller Sonnenhof 12 brauchen wir kurzfristig Ihre Zustimmung zum Leitungstausch. Ich lade Sie zu einer außerordentlichen Abstimmung heute um 14:30 Uhr ein.",
+      "flags": {},
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 7,
+      "zeitpunkt": "2026-11-04T11:00",
+      "quelle": "kalender",
+      "absender": "M. Huber",
+      "empfaenger": "",
+      "betreff": "Ortstermin Keller Sonnenhof 12 (11–12 Uhr)",
+      "text": "Ortstermin mit Installateur im Keller, Sonnenhof 12. Notiz: durchgeführt, Fotos für die Versicherung gemacht.",
+      "flags": { "durchgefuehrt": true },
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 8,
+      "zeitpunkt": "2026-11-04T14:30",
+      "quelle": "protokoll",
+      "absender": "Verwaltungsbeirat",
+      "empfaenger": "",
+      "betreff": "Protokoll außerordentliche Abstimmung Wasserschaden",
+      "text": "Der Verwaltungsbeirat stimmt dem Tausch des beschädigten Leitungsabschnitts zu. Die Kosten trägt voraussichtlich die Versicherung. Abstimmung einstimmig.",
+      "flags": { "beirat_ausserordentlich": true },
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "pruefen" }
+    },
+    {
+      "nr": 9,
+      "zeitpunkt": "2026-11-04T16:20",
+      "quelle": "email",
+      "absender": "DonauHaus Verwaltung",
+      "empfaenger": "Gebäudeversicherung (Schadenabteilung)",
+      "betreff": "Fotos und Protokoll zu Az. LW-2026-118833",
+      "text": "Anbei die Fotos vom Ortstermin, der Kostenvoranschlag der Firma Berger und das Protokoll der Beiratsabstimmung zum Schaden LW-2026-118833.",
+      "flags": {},
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 10,
+      "zeitpunkt": "2026-11-05T08:55",
+      "quelle": "email",
+      "absender": "Installateurbetrieb Berger",
+      "empfaenger": "DonauHaus Verwaltung",
+      "betreff": "Angebot Leitungstausch Keller Sonnenhof 12",
+      "text": "Wie besprochen erhalten Sie unser Angebot für den Tausch des Leitungsabschnitts im Keller, Sonnenhof 12: 2.400,00 € netto, Ausführung ab Montag möglich.",
+      "flags": {},
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 11,
+      "zeitpunkt": "2026-11-05T10:00",
+      "quelle": "telefon",
+      "absender": "M. Huber",
+      "empfaenger": "",
+      "betreff": "Rückruf Versicherung",
+      "text": "Rückruf der Versicherung zu LW-2026-118833: Kein Gutachter nötig, Kostenübernahme wird schriftlich bestätigt.",
+      "flags": {},
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 12,
+      "zeitpunkt": "2026-11-05T11:30",
+      "quelle": "email",
+      "absender": "DonauHaus Verwaltung",
+      "empfaenger": "Installateurbetrieb Berger",
+      "betreff": "Freigabe Leitungstausch Sonnenhof 12",
+      "text": "Nach dem Beschluss des Verwaltungsbeirats geben wir Ihr Angebot für den Leitungstausch im Keller, Sonnenhof 12, frei. Bitte stimmen Sie den Termin mit den Bewohnern ab.",
+      "flags": {},
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 13,
+      "zeitpunkt": "2026-11-05T15:00",
+      "quelle": "email",
+      "absender": "Gebäudeversicherung (Schadenabteilung)",
+      "empfaenger": "DonauHaus Verwaltung",
+      "betreff": "Kostenübernahme Az. LW-2026-118833",
+      "text": "Wir bestätigen die Übernahme der Kosten für Notreparatur und Leitungstausch gemäß Angebot. Bitte reichen Sie die Rechnungen unter dem Aktenzeichen LW-2026-118833 ein.",
+      "flags": {},
+      "erwartet": { "vorgang": "F-2611-048", "sicherheit": "sicher" }
+    },
+    {
+      "nr": 14,
+      "zeitpunkt": "2026-11-06T09:05",
+      "quelle": "email",
+      "absender": "Thomas Wendel (Eigentümer)",
+      "empfaenger": "DonauHaus Verwaltung",
+      "betreff": "Rückfrage zur Hausgeldabrechnung Sonnenhof 12",
+      "text": "Hallo, in der Hausgeldabrechnung 2025 für meine Wohnung im Sonnenhof 12 ist die Position Hausmeister doppelt aufgeführt. Können Sie das bitte prüfen?",
+      "flags": {},
+      "erwartet": { "vorgang": null, "sicherheit": "anderer_vorgang" }
+    }
+  ]
+}

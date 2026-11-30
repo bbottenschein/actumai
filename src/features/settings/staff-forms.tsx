@@ -13,7 +13,7 @@ export function AddStaffForm() {
   const { state, pending, onSubmit } = useFormAction<FormState>(addStaff, {});
   return (
     // key: nach erfolgreichem Anlegen das Formular leeren
-    <form key={state.ok} onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+    <form key={state.seq} onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
       <div>
         <label htmlFor="staff-name" className={label}>
           Name

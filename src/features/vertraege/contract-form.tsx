@@ -11,7 +11,7 @@ export function ContractForm({ mandateId, nextVersion }: { mandateId: string; ne
   const { state, pending, onSubmit } = useFormAction<FormState>(addContract, {});
   const [quelle, setQuelle] = useState<"pdf" | "text">("pdf");
   return (
-    <form key={state.ok} onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-3">
+    <form key={state.seq} onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-3">
       <input type="hidden" name="mandateId" value={mandateId} />
       <div>
         <label htmlFor="c-version" className={label}>

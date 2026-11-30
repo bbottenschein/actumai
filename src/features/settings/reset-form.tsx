@@ -10,7 +10,7 @@ import { RESET_WORD } from "./validation";
 export function ResetForm() {
   const { state, pending, onSubmit } = useFormAction<FormState>(resetAll, {});
   return (
-    <form key={state.ok} onSubmit={onSubmit} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+    <form key={state.seq} onSubmit={onSubmit} className="flex flex-col gap-3 sm:flex-row sm:items-end">
       <div className="flex-1">
         <label htmlFor="reset-confirm" className={label}>
           Zum Bestätigen „{RESET_WORD}“ eintippen

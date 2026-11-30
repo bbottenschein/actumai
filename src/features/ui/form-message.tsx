@@ -11,4 +11,4 @@ export function FormMessage({ error, ok }: { error?: string; ok?: string }) {
   );
 }
 
-export type FormState = { error?: string; ok?: string };
+export type FormState = { error?: string; ok?: string; seq?: number };

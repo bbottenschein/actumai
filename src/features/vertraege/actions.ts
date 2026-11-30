@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import type { FormState } from "@/features/ui/form-message";
 import { suggestRules } from "@/lib/ai/rules";
 import { requireSession } from "@/lib/auth/session";
+import { recomputeMandate } from "@/lib/findings/recompute";
 import { db } from "@/lib/db/client";
 import { contracts, mandate, rules, staff } from "@/lib/db/schema";
 import { normalizePage, pdfToPages } from "@/lib/import/pdf";
@@ -137,6 +138,8 @@ export async function addContract(_prev: FormState, fd: FormData): Promise<FormS
     seiten,
     volltext: seiten.join("\n\n"),
   });
+  // Laufzeiten wirken auf Prüfschritt 2 aller Vorgänge der WEG.
+  await recomputeMandate(mandateId);
   revalidatePath(`/vertraege/${mandateId}`);
   revalidatePath("/", "layout");
   return { ok: `Version ${meta.version} hinzugefügt.` };
@@ -146,7 +149,10 @@ export async function deleteContract(fd: FormData) {
   await requireSession();
   const id = String(fd.get("id") ?? "");
   const [c] = await db.delete(contracts).where(eq(contracts.id, id)).returning({ mandateId: contracts.mandateId });
-  if (c) revalidatePath(`/vertraege/${c.mandateId}`);
+  if (c) {
+    await recomputeMandate(c.mandateId);
+    revalidatePath(`/vertraege/${c.mandateId}`);
+  }
   revalidatePath("/", "layout");
 }
 
@@ -162,6 +168,8 @@ async function afterRulesChanged(contractId: string) {
     .update(contracts)
     .set({ status: contractStatusFor(statuses.map((s) => s.status)) })
     .where(eq(contracts.id, contractId));
+  // Regeln wirken auf alle Vorgänge der WEG (PLAN F10).
+  await recomputeMandate(c.mandateId);
   revalidatePath(`/vertraege/${c.mandateId}`);
   revalidatePath("/", "layout");
 }

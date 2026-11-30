@@ -29,7 +29,7 @@ export function RuleForm({
   const id = (n: string) => `rule-${rule?.id ?? "neu"}-${n}`;
 
   return (
-    <form key={rule ? undefined : state.ok} onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
+    <form key={rule ? undefined : state.seq} onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
       <input type="hidden" name="contractId" value={contractId} />
       {rule && <input type="hidden" name="ruleId" value={rule.id} />}
       <div>
