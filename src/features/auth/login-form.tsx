@@ -1,15 +1,15 @@
 "use client";
 
-import { useActionState } from "react";
+import { useFormAction } from "@/features/ui/use-form-action";
 import { FormMessage, type FormState } from "@/features/ui/form-message";
 import { input, label } from "@/features/ui/styles";
 import { SubmitButton } from "@/features/ui/submit-button";
 import { login } from "./actions";
 
 export function LoginForm({ next }: { next: string }) {
-  const [state, action] = useActionState<FormState, FormData>(login, {});
+  const { state, pending, onSubmit } = useFormAction<FormState>(login, {});
   return (
-    <form action={action}>
+    <form onSubmit={onSubmit}>
       <input type="hidden" name="next" value={next} />
       <label htmlFor="password" className={label}>
         Passwort
@@ -25,7 +25,7 @@ export function LoginForm({ next }: { next: string }) {
       />
       <FormMessage error={state.error} />
       <div className="mt-5">
-        <SubmitButton pendingLabel="Prüfe …">Anmelden</SubmitButton>
+        <SubmitButton pending={pending} pendingLabel="Prüfe …">Anmelden</SubmitButton>
       </div>
     </form>
   );

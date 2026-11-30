@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { logout } from "@/features/auth/actions";
-import { aiConfigured, aiDailyLimit, getSettings, listStaff } from "@/features/settings/queries";
+import { getSettings, listStaff } from "@/features/settings/queries";
+import { aiDailyLimit, aiMode, aiModel } from "@/lib/ai/config";
 import { ResetForm } from "@/features/settings/reset-form";
 import { AddStaffForm, StaffRow } from "@/features/settings/staff-forms";
 import { VerwaltungForm } from "@/features/settings/verwaltung-form";
@@ -40,9 +41,9 @@ export default async function SettingsPage() {
         </Card>
 
         <Card title="KI">
-          {aiConfigured() ? (
+          {aiMode() === "live" ? (
             <p className="text-sm">
-              Claude ist eingerichtet. Heute genutzt: <strong>{usedToday}</strong> von {limit} Aufrufen.
+              Claude ist eingerichtet ({aiModel()}). Heute genutzt: <strong>{usedToday}</strong> von {limit} Aufrufen.
             </p>
           ) : (
             <p className="text-sm text-muted">

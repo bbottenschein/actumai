@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
+import { useFormAction } from "@/features/ui/use-form-action";
 import { FormMessage, type FormState } from "@/features/ui/form-message";
 import { button, input, label } from "@/features/ui/styles";
 import { SubmitButton } from "@/features/ui/submit-button";
@@ -9,10 +10,10 @@ import { addStaff, deleteStaff, updateStaff } from "./actions";
 type Person = { id: string; name: string; rolle: string };
 
 export function AddStaffForm() {
-  const [state, action] = useActionState<FormState, FormData>(addStaff, {});
+  const { state, pending, onSubmit } = useFormAction<FormState>(addStaff, {});
   return (
     // key: nach erfolgreichem Anlegen das Formular leeren
-    <form key={state.ok} action={action} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+    <form key={state.ok} onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
       <div>
         <label htmlFor="staff-name" className={label}>
           Name
@@ -25,7 +26,7 @@ export function AddStaffForm() {
         </label>
         <input id="staff-rolle" name="rolle" placeholder="z. B. Objektbetreuung" className={input} />
       </div>
-      <SubmitButton pendingLabel="Lege an …">Hinzufügen</SubmitButton>
+      <SubmitButton pending={pending} pendingLabel="Lege an …">Hinzufügen</SubmitButton>
       <div className="sm:col-span-3">
         <FormMessage error={state.error} ok={state.ok} />
       </div>
@@ -35,7 +36,7 @@ export function AddStaffForm() {
 
 export function StaffRow({ person }: { person: Person }) {
   const [editing, setEditing] = useState(false);
-  const [state, action] = useActionState<FormState, FormData>(async (prev, formData) => {
+  const { state, pending, onSubmit } = useFormAction<FormState>(async (prev, formData) => {
     const result = await updateStaff(prev, formData);
     if (result.ok) setEditing(false);
     return result;
@@ -44,11 +45,11 @@ export function StaffRow({ person }: { person: Person }) {
   if (editing) {
     return (
       <li className="py-3">
-        <form action={action} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-center">
+        <form onSubmit={onSubmit} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-center">
           <input type="hidden" name="id" value={person.id} />
           <input name="name" defaultValue={person.name} aria-label="Name" required className={input} />
           <input name="rolle" defaultValue={person.rolle} aria-label="Rolle" className={input} />
-          <SubmitButton>Speichern</SubmitButton>
+          <SubmitButton pending={pending}>Speichern</SubmitButton>
           <button type="button" onClick={() => setEditing(false)} className={button.ghost}>
             Abbrechen
           </button>

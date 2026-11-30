@@ -32,7 +32,7 @@ hochladen (Hinweis auch in der App).
 | E2 | Hosting | **Online**: Vercel + eigenes Supabase-Projekt (Postgres). Zugang über ein gemeinsames Demo-Passwort. |
 | E3 | Start | **Leer.** Unter Einstellungen: „Beispieldaten laden“ (Briefing Abschnitt 8) und „Alles löschen“. |
 | E4 | KI | **Echte Claude-KI auch online**, hinter dem Passwort, mit Tageslimit (`AI_DAILY_LIMIT`, Standard 50 KI-Aufrufe). Ohne API-Key: Mock (kennt nur den Beispielvertrag, sonst Hinweis „KI nicht eingerichtet – Regeln von Hand anlegen“). |
-| E5 | Verträge | **PDF hochladen** (Claude liest das PDF direkt, Seitenangaben bleiben erhalten; der Text wird für die Anzeige gespeichert) **oder Text einfügen**. Das PDF selbst wird nicht dauerhaft gespeichert. Regeln können zusätzlich **von Hand** angelegt werden. |
+| E5 | Verträge | **PDF hochladen** (höchstens 4 MB, mit Textebene) **oder Text einfügen**. Gespeichert wird der Text je Seite; Claude bekommt ihn mit Seitenmarken und nennt so die Seite jeder Klausel. Das PDF selbst wird nicht gespeichert, reine Scans werden mit Hinweis abgelehnt. Regeln können zusätzlich **von Hand** angelegt werden. |
 | E6 | Aktivitäten | **Formular** (Quelle, Zeitpunkt, Absender, Empfänger, Betreff, Text, Merkmale) und **.eml-Upload** (Outlook/Gmail „als Datei speichern“, mehrere auf einmal). Alles landet im **Posteingang**. |
 | E7 | Vorgänge | Von Hand anlegen **oder** die KI schlägt beim Zuordnen einen neuen Vorgang vor (Titel, Kategorie); er entsteht erst mit Klick auf „Anlegen“. |
 | E8 | ERP-Rechnungen | **CSV-Import** (Format aus Briefing 8.5) und Formular für einzelne Rechnungen. |
@@ -51,7 +51,7 @@ hochladen (Hinweis auch in der App).
 | F5 | „bitte prüfen“ | Sperrt die Freigabe, bis die Zuordnung per Klick bestätigt ist (→ `sicher`). |
 | F6 | Zeiteingabe | Ein Eintrag je Person und Vorgang, Speichern ersetzt ihn. Schnellknöpfe setzen den Wert. Person und Datum wählbar. |
 | F7 | Vertrag nicht gültig | Fund entsteht trotzdem, betroffene Aktivität markiert, Prüfschritt 2 rot, Freigabe gesperrt. Maßgeblich ist das Datum der Aktivitäten. |
-| F8 | Regel bearbeiten | Zurück auf „Zu prüfen“, Version +1, wirkt erst nach erneutem Bestätigen. Bei Freigabe wird ein Abbild der Regeln gespeichert. |
+| F8 | Regel bearbeiten | Zurück auf „Zu prüfen“, Version +1, wirkt erst nach erneutem Bestätigen. Eine bearbeitete Regel gilt als von Hand gepflegt: „Regeln erneut vorschlagen“ überschreibt sie nicht. KI-Vorschläge müssen ihre Klausel wörtlich zitieren, sonst werden sie verworfen. Bei Freigabe wird ein Abbild der Regeln gespeichert. |
 | F9 | Fallakte | Zeitleiste: alle Aktivitäten des Mandats von Fallbeginn bis 14 Tage danach (fremde ausgegraut); aufeinanderfolgende E-Mails mit gleicher Zuordnung gebündelt, aufklappbar. |
 | F10 | Neuberechnung | Automatisch nach jeder Änderung. Freigegebene/exportierte Funde sind eingefroren. |
 | F11 | Zeit nach Export | Ist die Zeitposition eines Vorgangs exportiert, ist die Zeiteingabe gesperrt (Hinweis auf den Export). |

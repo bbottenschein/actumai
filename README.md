@@ -21,6 +21,13 @@ npm run db:migrate              # Tabellen anlegen (liest .env.local)
 npm run dev
 ```
 
+## KI
+
+Ohne `ANTHROPIC_API_KEY` läuft die KI im Mock-Modus: Sie kennt nur den Beispielvertrag
+(`fixtures/contracts/`, auch als PDF zum Ausprobieren). Mit Schlüssel nutzt ActumAI
+`claude-sonnet-5-5` (änderbar über `ANTHROPIC_MODEL`), höchstens `AI_DAILY_LIMIT` Aufrufe am Tag.
+Lehnt das Modell eine Anfrage ab, springt serverseitig automatisch ein anderes Modell ein.
+
 ## Prüfen
 
 ```bash

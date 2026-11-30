@@ -25,6 +25,9 @@
   --color-info-soft: #e8effc;
   --color-review: #6d3fc0;
   --color-review-soft: #f0eafb;
+  --color-mark: #fdf0c4;
+  --color-mark-line: #e0b23a;
+  --color-brand: #2fb3a3;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }

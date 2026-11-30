@@ -1,0 +1,65 @@
+{
+  "contract": "contracts/sonnenhof12_v2.txt",
+  "rules": [
+    {
+      "rule_key": "5.3",
+      "bezeichnung": "Schadenskoordination",
+      "typ": "zeit",
+      "trigger_min": 60,
+      "basis": "gesamt",
+      "satz_cent": 7800,
+      "betrag_cent": null,
+      "kategorie": "schaden",
+      "bedingung_text": "Aufwand je Schadensfall über 60 Minuten; dann wird der gesamte Aufwand vergütet.",
+      "quelle_klausel_text": "Koordination von Versicherungs- und Leitungswasserschäden: Übersteigt der Aufwand je Schadensfall 60 Minuten, wird der gesamte Aufwand mit 78,00 € netto je Stunde vergütet.",
+      "quelle_seite": 4,
+      "status": "vorgeschlagen",
+      "sperrgrund": null
+    },
+    {
+      "rule_key": "5.4",
+      "bezeichnung": "Ortstermin",
+      "typ": "pauschale",
+      "trigger_min": null,
+      "basis": null,
+      "satz_cent": null,
+      "betrag_cent": 8500,
+      "kategorie": "ortstermin",
+      "bedingung_text": "Termin außerhalb der Regelbetreuung, durchgeführt; je Termin.",
+      "quelle_klausel_text": "Ortstermine außerhalb der Regelbetreuung: 85,00 € netto je Termin.",
+      "quelle_seite": 4,
+      "status": "vorgeschlagen",
+      "sperrgrund": null
+    },
+    {
+      "rule_key": "5.5",
+      "bezeichnung": "Beiratsabstimmung",
+      "typ": "pauschale",
+      "trigger_min": null,
+      "basis": null,
+      "satz_cent": null,
+      "betrag_cent": 4900,
+      "kategorie": "beirat",
+      "bedingung_text": "Außerordentliche Abstimmung mit dem Verwaltungsbeirat; je Vorgang.",
+      "quelle_klausel_text": "Außerordentliche Abstimmungen mit dem Verwaltungsbeirat: 49,00 € netto je Vorgang.",
+      "quelle_seite": 4,
+      "status": "vorgeschlagen",
+      "sperrgrund": null
+    },
+    {
+      "rule_key": "5.6",
+      "bezeichnung": "Sonstige Mehrarbeit",
+      "typ": null,
+      "trigger_min": null,
+      "basis": null,
+      "satz_cent": null,
+      "betrag_cent": null,
+      "kategorie": null,
+      "bedingung_text": "",
+      "quelle_klausel_text": "Für sonstige Mehrarbeit kann eine angemessene Vergütung nach Absprache verlangt werden.",
+      "quelle_seite": 4,
+      "status": "gesperrt",
+      "sperrgrund": "Kein fester Satz, keine klare Bedingung."
+    }
+  ]
+}

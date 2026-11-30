@@ -7,12 +7,16 @@ export function SubmitButton({
   children,
   variant = "primary",
   pendingLabel,
+  pending: pendingProp,
 }: {
   children: React.ReactNode;
   variant?: keyof typeof button;
   pendingLabel?: string;
+  /** Von useFormAction; sonst gilt der Status des umgebenden <form action>. */
+  pending?: boolean;
 }) {
-  const { pending } = useFormStatus();
+  const status = useFormStatus();
+  const pending = pendingProp ?? status.pending;
   return (
     <button type="submit" disabled={pending} className={button[variant]}>
       {pending ? (pendingLabel ?? "Speichern …") : children}

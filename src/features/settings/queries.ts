@@ -15,12 +15,3 @@ export async function getSettings() {
 export async function listStaff() {
   return db.select().from(staff).orderBy(asc(sql`lower(${staff.name})`));
 }
-
-export function aiConfigured() {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
-}
-
-export function aiDailyLimit() {
-  const n = Number(process.env.AI_DAILY_LIMIT ?? 50);
-  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 50;
-}
