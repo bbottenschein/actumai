@@ -12,7 +12,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
-    "test:coverage": "vitest run --coverage --coverage.include=src/lib/engine/** --coverage.include=src/lib/format.ts --coverage.exclude=**/__tests__/**"
+    "test:coverage": "vitest run --coverage --coverage.include=src/lib/engine/** --coverage.include=src/lib/format.ts --coverage.exclude=**/__tests__/**",
+    "seed": "tsx --conditions=react-server --env-file-if-exists=.env.local --tsconfig tsconfig.json scripts/seed.ts",
+    "eval": "tsx --conditions=react-server --env-file-if-exists=.env.local --tsconfig tsconfig.json scripts/eval.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

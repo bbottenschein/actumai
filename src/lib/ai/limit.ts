@@ -8,7 +8,15 @@ import { aiDailyLimit } from "./config";
  * Zählt einen KI-Aufruf für heute (Europe/Berlin). Gibt false zurück, wenn das Tageslimit
  * erreicht ist. Atomar in einer Anweisung, damit parallele Aufrufe das Limit nicht überholen.
  */
+let ohneLimit = false;
+
+/** Nur für `npm run eval`: Messläufe zählen nicht gegen das Tageslimit der App. */
+export function disableDailyLimitForEval() {
+  ohneLimit = true;
+}
+
 export async function consumeAiCall(): Promise<boolean> {
+  if (ohneLimit) return true;
   const today = berlinDate();
   const limit = aiDailyLimit();
   const rows = await db.execute(sql`

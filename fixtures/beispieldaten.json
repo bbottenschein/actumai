@@ -1,0 +1,227 @@
+{
+  "verwaltung": "DonauHaus Verwaltung GmbH",
+  "stichtag": "2026-11-29",
+  "erpStand": "2026-11-28T09:00",
+  "naechsteFundNr": 4187,
+  "naechsterExport": 12,
+  "mitarbeitende": [
+    { "name": "M. Huber", "rolle": "Objektbetreuung" },
+    { "name": "S. Kraus", "rolle": "Buchhaltung" }
+  ],
+  "mandate": [
+    {
+      "objektId": "1048",
+      "wegName": "Sonnenhof 12",
+      "adresse": "Sonnenhof 12, 93047 Regensburg",
+      "aliase": ["WEG Sonnenhof", "Haus 12"],
+      "einheiten": 48,
+      "grundhonorar": 2900,
+      "vertrag": {
+        "version": 2,
+        "gueltigVon": "2025-01-01",
+        "gueltigBis": "2027-12-31",
+        "dateiname": "Verwaltervertrag_Sonnenhof12_v2.pdf",
+        "seitenAus": "contracts/sonnenhof12_v2.pages.json",
+        "regeln": []
+      }
+    },
+    {
+      "objektId": "1052",
+      "wegName": "Parkterrassen 8",
+      "adresse": "Parkterrassen 8, 93053 Regensburg",
+      "aliase": ["WEG Parkterrassen"],
+      "einheiten": 72,
+      "grundhonorar": 3000,
+      "vertrag": {
+        "version": 1,
+        "gueltigVon": "2024-01-01",
+        "gueltigBis": "2027-12-31",
+        "dateiname": "Verwaltervertrag_Parkterrassen8.pdf",
+        "text": "§ 4 Besondere Leistungen\n4.1 Besondere Leistungen werden zusätzlich zur Grundvergütung vergütet. Alle Beträge netto.\n4.2 Für jede zusätzliche Eigentümerversammlung erhält die Verwaltung 285,00 € netto.",
+        "regeln": [
+          { "ruleKey": "4.2", "bezeichnung": "Zusätzliche Eigentümerversammlung", "typ": "pauschale", "betragCent": 28500, "kategorie": "etv", "bedingungText": "je zusätzliche Eigentümerversammlung", "quelleKlauselText": "Für jede zusätzliche Eigentümerversammlung erhält die Verwaltung 285,00 € netto." }
+        ]
+      }
+    },
+    {
+      "objektId": "1063",
+      "wegName": "Am Schloßanger 4",
+      "adresse": "Am Schloßanger 4, 93049 Regensburg",
+      "aliase": ["Schloßanger"],
+      "einheiten": 36,
+      "grundhonorar": 2850,
+      "vertrag": {
+        "version": 1,
+        "gueltigVon": "2024-01-01",
+        "gueltigBis": "2027-12-31",
+        "dateiname": "Verwaltervertrag_Schlossanger4.pdf",
+        "text": "§ 6 Mahnwesen\n6.1 Für einen Mahnlauf zu einer beschlossenen Sonderumlage erhält die Verwaltung 162,50 € netto je Mahnlauf.",
+        "regeln": [
+          { "ruleKey": "6.1", "bezeichnung": "Mahnlauf Sonderumlage", "typ": "pauschale", "betragCent": 16250, "kategorie": "mahnwesen", "bedingungText": "je Mahnlauf zu einer Sonderumlage", "quelleKlauselText": "Für einen Mahnlauf zu einer beschlossenen Sonderumlage erhält die Verwaltung 162,50 € netto je Mahnlauf." }
+        ]
+      }
+    },
+    {
+      "objektId": "1071",
+      "wegName": "Donauufer 16",
+      "adresse": "Donauufer 16, 93059 Regensburg",
+      "aliase": ["WEG Donauufer"],
+      "einheiten": 64,
+      "grundhonorar": 2950,
+      "vertrag": {
+        "version": 1,
+        "gueltigVon": "2024-01-01",
+        "gueltigBis": "2027-12-31",
+        "dateiname": "Verwaltervertrag_Donauufer16.pdf",
+        "text": "§ 5 Besondere Leistungen\n5.7 Koordination von Großinstandsetzungen: Übersteigt der Aufwand je Maßnahme 60 Minuten, wird der gesamte Aufwand mit 78,00 € netto je Stunde vergütet.",
+        "regeln": [
+          { "ruleKey": "5.7", "bezeichnung": "Koordination Großinstandsetzung", "typ": "zeit", "triggerMin": 60, "basis": "gesamt", "satzCent": 7800, "kategorie": "schaden", "bedingungText": "Aufwand je Maßnahme über 60 Minuten; dann gesamter Aufwand", "quelleKlauselText": "Koordination von Großinstandsetzungen: Übersteigt der Aufwand je Maßnahme 60 Minuten, wird der gesamte Aufwand mit 78,00 € netto je Stunde vergütet." }
+        ]
+      }
+    },
+    {
+      "objektId": "1077",
+      "wegName": "Inselblick 3",
+      "adresse": "Inselblick 3, 93059 Regensburg",
+      "aliase": ["WEG Inselblick"],
+      "einheiten": 24,
+      "grundhonorar": 3100,
+      "vertrag": {
+        "version": 1,
+        "gueltigVon": "2024-01-01",
+        "gueltigBis": "2027-12-31",
+        "dateiname": "Verwaltervertrag_Inselblick3.pdf",
+        "text": "§ 5 Besondere Leistungen\n5.3 Koordination von Versicherungsschäden: Übersteigt der Aufwand je Schadensfall 60 Minuten, wird der gesamte Aufwand mit 78,00 € netto je Stunde vergütet.",
+        "regeln": [
+          { "ruleKey": "5.3", "bezeichnung": "Schadenskoordination", "typ": "zeit", "triggerMin": 60, "basis": "gesamt", "satzCent": 7800, "kategorie": "schaden", "bedingungText": "Aufwand je Schadensfall über 60 Minuten; dann gesamter Aufwand", "quelleKlauselText": "Koordination von Versicherungsschäden: Übersteigt der Aufwand je Schadensfall 60 Minuten, wird der gesamte Aufwand mit 78,00 € netto je Stunde vergütet." }
+        ]
+      }
+    },
+    {
+      "objektId": "1080",
+      "wegName": "Stadtgarten 22",
+      "adresse": "Stadtgarten 22, 93047 Regensburg",
+      "aliase": ["WEG Stadtgarten"],
+      "einheiten": 30,
+      "grundhonorar": 2900,
+      "vertrag": {
+        "version": 1,
+        "gueltigVon": "2024-01-01",
+        "gueltigBis": "2027-12-31",
+        "dateiname": "Verwaltervertrag_Stadtgarten22.pdf",
+        "text": "§ 5 Besondere Leistungen\n5.5 Außerordentliche Sitzungen und Abstimmungen mit dem Verwaltungsbeirat: 49,00 € netto je Vorgang.",
+        "regeln": [
+          { "ruleKey": "5.5", "bezeichnung": "Beiratssitzung", "typ": "pauschale", "betragCent": 4900, "kategorie": "beirat", "bedingungText": "außerordentlich, je Vorgang", "quelleKlauselText": "Außerordentliche Sitzungen und Abstimmungen mit dem Verwaltungsbeirat: 49,00 € netto je Vorgang." }
+        ]
+      }
+    },
+    {
+      "objektId": "1085",
+      "wegName": "Lindenhof 5",
+      "adresse": "Lindenhof 5, 93051 Regensburg",
+      "aliase": ["WEG Lindenhof"],
+      "einheiten": 18,
+      "grundhonorar": 3200,
+      "vertrag": {
+        "version": 1,
+        "gueltigVon": "2024-01-01",
+        "gueltigBis": "2027-12-31",
+        "dateiname": "Verwaltervertrag_Lindenhof5.pdf",
+        "text": "§ 5 Besondere Leistungen\n5.4 Ortstermine außerhalb der Regelbetreuung: 85,00 € netto je Termin.",
+        "regeln": [
+          { "ruleKey": "5.4", "bezeichnung": "Ortstermin", "typ": "pauschale", "betragCent": 8500, "kategorie": "ortstermin", "bedingungText": "außerhalb der Regelbetreuung, durchgeführt; je Termin", "quelleKlauselText": "Ortstermine außerhalb der Regelbetreuung: 85,00 € netto je Termin." }
+        ]
+      }
+    }
+  ],
+  "faelle": [
+    {
+      "id": "F-2610-031",
+      "objektId": "1085",
+      "titel": "Ortstermin Feuchtigkeit",
+      "kategorie": "ortstermin",
+      "eroeffnetAm": "2026-10-12",
+      "fundNr": 4186,
+      "schluesselwoerter": ["Feuchtigkeit", "Schimmel"],
+      "aktivitaeten": [
+        { "zeitpunkt": "2026-10-12T15:10", "quelle": "email", "absender": "Eigentümerin Lindenhof 5", "empfaenger": "DonauHaus Verwaltung", "betreff": "Feuchte Stelle im Treppenhaus", "text": "Im Treppenhaus Lindenhof 5 zeigt sich an der Nordwand Feuchtigkeit. Bitte sehen Sie sich das an." },
+        { "zeitpunkt": "2026-10-13T10:00", "quelle": "kalender", "absender": "M. Huber", "betreff": "Ortstermin Feuchtigkeit Lindenhof 5", "text": "Ortstermin im Treppenhaus, Messung durchgeführt, Fotos gemacht.", "flags": { "durchgefuehrt": true } }
+      ]
+    },
+    {
+      "id": "F-2611-021",
+      "objektId": "1052",
+      "titel": "Zusätzliche Eigentümerversammlung",
+      "kategorie": "etv",
+      "eroeffnetAm": "2026-11-10",
+      "fundNr": 4189,
+      "status": "in_pruefung",
+      "schluesselwoerter": ["Eigentümerversammlung"],
+      "aktivitaeten": [
+        { "zeitpunkt": "2026-11-18T18:00", "quelle": "kalender", "absender": "M. Huber", "betreff": "Zusätzliche Eigentümerversammlung Parkterrassen 8", "text": "Außerplanmäßige Versammlung zur Fassadensanierung, Gemeindesaal.", "flags": { "durchgefuehrt": true } },
+        { "zeitpunkt": "2026-11-18T21:30", "quelle": "protokoll", "absender": "M. Huber", "betreff": "Protokoll zusätzliche Eigentümerversammlung", "text": "Beschluss über die Fassadensanierung mit 41 von 72 Stimmen gefasst." }
+      ]
+    },
+    {
+      "id": "F-2611-033",
+      "objektId": "1071",
+      "titel": "Koordination Dachsanierung",
+      "kategorie": "schaden",
+      "eroeffnetAm": "2026-11-04",
+      "fundNr": 4190,
+      "schluesselwoerter": ["Dachsanierung", "Gerüst", "Dachdecker"],
+      "aktivitaeten": [
+        { "zeitpunkt": "2026-11-04T09:30", "quelle": "email", "absender": "Dachdeckerei Weber", "empfaenger": "DonauHaus Verwaltung", "betreff": "Dachsanierung Donauufer 16 – Terminplan", "text": "Anbei der Terminplan für die Dachsanierung. Das Gerüst wird am 10.11. gestellt." },
+        { "zeitpunkt": "2026-11-12T14:00", "quelle": "email", "absender": "DonauHaus Verwaltung", "empfaenger": "Dachdeckerei Weber", "betreff": "Rückfrage Gerüst Donauufer 16", "text": "Bitte bestätigen Sie, dass die Zufahrt für die Bewohner frei bleibt." },
+        { "zeitpunkt": "2026-11-20T11:15", "quelle": "email", "absender": "Dachdeckerei Weber", "empfaenger": "DonauHaus Verwaltung", "betreff": "Nachtrag Dachsanierung Donauufer 16", "text": "Beim Abdecken wurden morsche Sparren gefunden. Nachtragsangebot folgt." }
+      ]
+    },
+    {
+      "id": "F-2611-039",
+      "objektId": "1077",
+      "titel": "Versicherungsschaden Sturm",
+      "kategorie": "schaden",
+      "eroeffnetAm": "2026-11-08",
+      "fundNr": 4191,
+      "schluesselwoerter": ["Sturmschaden", "Dachrinne"],
+      "schadennummern": ["ST-2026-40211"],
+      "aktivitaeten": [
+        { "zeitpunkt": "2026-11-08T08:20", "quelle": "email", "absender": "Bewohner Inselblick 3", "empfaenger": "DonauHaus Verwaltung", "betreff": "Sturmschaden an der Dachrinne", "text": "Nach dem Sturm heute Nacht hängt die Dachrinne am Inselblick 3 lose herunter." },
+        { "zeitpunkt": "2026-11-09T10:05", "quelle": "email", "absender": "DonauHaus Verwaltung", "empfaenger": "Gebäudeversicherung", "betreff": "Schadenmeldung ST-2026-40211", "text": "Wir melden einen Sturmschaden an der Dachrinne, Schadennummer ST-2026-40211." }
+      ]
+    },
+    {
+      "id": "F-2611-052",
+      "objektId": "1063",
+      "titel": "Mahnlauf Sonderumlage",
+      "kategorie": "mahnwesen",
+      "eroeffnetAm": "2026-11-12",
+      "fundNr": 4192,
+      "status": "freigegeben",
+      "freigegebenVon": "M. Huber",
+      "freigegebenAm": "2026-11-20T10:30",
+      "schluesselwoerter": ["Sonderumlage", "Mahnung"],
+      "aktivitaeten": [
+        { "zeitpunkt": "2026-11-12T09:00", "quelle": "email", "absender": "DonauHaus Verwaltung", "empfaenger": "Säumige Eigentümer Am Schloßanger 4", "betreff": "Mahnung Sonderumlage Dach – 1. Mahnstufe", "text": "Die am 01.10. fällige Sonderumlage für die Dachsanierung ist noch offen. Bitte überweisen Sie bis 26.11." },
+        { "zeitpunkt": "2026-11-12T09:05", "quelle": "email", "absender": "DonauHaus Verwaltung", "empfaenger": "Beirat Am Schloßanger 4", "betreff": "Info: Mahnlauf Sonderumlage gestartet", "text": "Zur Information: Der Mahnlauf für die Sonderumlage wurde heute an 4 Eigentümer verschickt." }
+      ]
+    },
+    {
+      "id": "F-2611-057",
+      "objektId": "1080",
+      "titel": "Zusätzliche Beiratssitzung",
+      "kategorie": "beirat",
+      "eroeffnetAm": "2026-11-16",
+      "fundNr": 4193,
+      "schluesselwoerter": ["Beiratssitzung"],
+      "aktivitaeten": [
+        { "zeitpunkt": "2026-11-17T17:00", "quelle": "protokoll", "absender": "Verwaltungsbeirat Stadtgarten 22", "betreff": "Protokoll außerordentliche Beiratssitzung", "text": "Außerordentliche Sitzung zur Heizungserneuerung; der Beirat empfiehlt Angebot B.", "flags": { "beirat_ausserordentlich": true } }
+      ]
+    }
+  ],
+  "rechnungen": [
+    { "objektId": "1085", "rechnungsnr": "R-2026-0912", "datum": "2026-10-14", "caseRef": "F-2610-031", "ruleKey": "5.4", "betragCent": 8500, "status": "bezahlt" },
+    { "objektId": "1052", "rechnungsnr": "R-2026-0874", "datum": "2026-09-30", "caseRef": "F-2609-017", "ruleKey": "4.2", "betragCent": 28500, "status": "bezahlt" },
+    { "objektId": "1063", "rechnungsnr": "R-2026-0951", "datum": "2026-11-02", "caseRef": "F-2610-044", "ruleKey": "6.1", "betragCent": 16250, "status": "gestellt" }
+  ]
+}

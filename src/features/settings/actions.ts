@@ -1,11 +1,13 @@
 "use server";
 
-import { eq, sql } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import type { FormState } from "@/features/ui/form-message";
 import { requireSession } from "@/lib/auth/session";
 import { db } from "@/lib/db/client";
-import { DATA_TABLES, settings, staff } from "@/lib/db/schema";
+import { settings, staff } from "@/lib/db/schema";
+import { loadBeispieldaten } from "@/lib/seed/beispieldaten";
+import { resetEverything } from "@/lib/seed/reset";
 import { getSettings } from "./queries";
 import { RESET_WORD, staffSchema, verwaltungSchema } from "./validation";
 
@@ -54,11 +56,15 @@ export async function resetAll(_prev: FormState, formData: FormData): Promise<Fo
   if (String(formData.get("confirm") ?? "").trim().toUpperCase() !== RESET_WORD) {
     return { error: `Zum Bestätigen bitte „${RESET_WORD}“ eintippen.` };
   }
-  await db.transaction(async (tx) => {
-    await tx.execute(sql.raw(`truncate table ${DATA_TABLES.join(", ")} restart identity cascade`));
-    await tx.delete(settings);
-    await tx.insert(settings).values({ id: 1 });
-  });
+  await resetEverything();
   revalidatePath("/", "layout");
   return { ok: "Alles gelöscht. ActumAI ist wieder leer." };
+}
+
+/** Beispieldaten aus dem Briefing laden (ersetzt alle Daten). */
+export async function loadExampleData(): Promise<FormState> {
+  await requireSession();
+  await loadBeispieldaten();
+  revalidatePath("/", "layout");
+  return { ok: "Beispieldaten geladen: DonauHaus Verwaltung GmbH, 7 Mandate, Stichtag 29.11.2026." };
 }

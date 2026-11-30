@@ -221,7 +221,9 @@ Nach jedem Meilenstein: `npm test`, `typecheck`, `lint`, kurze Zusammenfassung (
    freigeben → CSV exportieren → zweiter Export blockiert.
 2. *Mit Beispieldaten:* Beispieldaten laden → Sonnenhof 12 → Regeln vorschlagen → 5.3, 5.4, 5.5
    bestätigen → Posteingang zuordnen → Beiratsprotokoll bestätigen → 3,8 h → CH-4187 = 430,40 € →
-   freigeben → CSV → zweiter Export blockiert.
+   freigeben → CSV (Export #12) → zweiter Export blockiert.
+
+Beide Pfade sind im Browser durchgespielt (Stand M7).
 
 ---
 

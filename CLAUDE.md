@@ -38,3 +38,6 @@ Leistungen, die noch nicht abgerechnet sind. Plan und Entscheidungen: `PLAN.md` 
 
 - `npm run dev` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build`
 - `npm run db:generate` (Migration aus dem Schema) · `npm run db:migrate` (einspielen)
+- `npm run seed` (Beispieldaten laden, ersetzt alles) · `npm run eval` (KI messen)
+- Beispieldaten: `fixtures/beispieldaten.json` + `fixtures/activities/sonnenhof12.json`; geladen von
+  `src/lib/seed/beispieldaten.ts` (auch per Knopf). Fund-Nummern und Startzustände wie in den Entwürfen.

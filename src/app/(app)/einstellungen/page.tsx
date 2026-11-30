@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { logout } from "@/features/auth/actions";
 import { getSettings, listStaff } from "@/features/settings/queries";
 import { aiDailyLimit, aiMode, aiModel } from "@/lib/ai/config";
+import { ExampleDataButton } from "@/features/settings/example-data-button";
 import { ResetForm } from "@/features/settings/reset-form";
 import { AddStaffForm, StaffRow } from "@/features/settings/staff-forms";
 import { VerwaltungForm } from "@/features/settings/verwaltung-form";
 import { Card } from "@/features/ui/card";
 import { PageHeader } from "@/features/ui/page-header";
 import { button } from "@/features/ui/styles";
-import { berlinDate } from "@/lib/date";
+import { berlinDate, formatDate } from "@/lib/date";
 
 export const metadata: Metadata = { title: "Einstellungen" };
 
@@ -54,13 +55,13 @@ export default async function SettingsPage() {
         </Card>
 
         <Card title="Beispieldaten">
-          <p className="text-sm text-muted">
-            Lädt den Leitfall aus dem Briefing (DonauHaus Verwaltung, WEG Sonnenhof 12 und sechs weitere
-            Mandate), um ActumAI vorzuführen. Kommt in einem späteren Schritt.
+          <p className="mb-4 text-sm text-muted">
+            Lädt das Szenario aus dem Briefing, um ActumAI vorzuführen: DonauHaus Verwaltung GmbH, 7 Mandate, der
+            Leitfall „Leitungswasserschaden Keller“ in WEG Sonnenhof 12 und sechs weitere Fälle. Stichtag ist dann der
+            29.11.2026. Ersetzt alle vorhandenen Daten.
           </p>
-          <button type="button" disabled className={`${button.secondary} mt-4`}>
-            Beispieldaten laden
-          </button>
+          <ExampleDataButton hatDaten={people.length > 0 || s.verwaltungName !== ""} />
+          {s.beispieldaten && <p className="mt-3 text-sm text-muted">Beispieldaten sind geladen (Stichtag {formatDate(s.stichtag ?? "")}).</p>}
         </Card>
 
         <Card title="Alles löschen" className="border-danger/30">

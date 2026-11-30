@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getCounts } from "@/features/home/queries";
+import { ExampleDataButton } from "@/features/settings/example-data-button";
 import { firstSteps, nextStep } from "@/features/home/steps";
 import { Card } from "@/features/ui/card";
 import { PageHeader } from "@/features/ui/page-header";
@@ -49,6 +50,15 @@ export default async function OverviewPage() {
             );
           })}
         </ol>
+      </Card>
+
+      <Card title="Lieber gleich vorführen?" className="mt-6">
+        <p className="mb-4 text-sm text-muted">
+          Die Beispieldaten enthalten den Leitfall aus dem Briefing. Demo-Pfad in fünf Minuten: Verträge → Sonnenhof 12 →
+          Regeln vorschlagen und bestätigen → Fälle → Posteingang zuordnen → Leitungswasserschaden Keller →
+          Beiratsprotokoll bestätigen → 3,8 h eintragen → Chancen → CH-4187 prüfen und freigeben → Abrechnung → CSV.
+        </p>
+        <ExampleDataButton hatDaten={done > 0} variant={done === 0 ? "primary" : "secondary"} />
       </Card>
 
       <p className="mt-4 text-sm text-muted">
