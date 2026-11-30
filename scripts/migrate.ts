@@ -3,6 +3,7 @@
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
+import { connectionOptions } from "../src/lib/db/connection-options";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -11,7 +12,7 @@ if (!url) {
 }
 
 async function main(databaseUrl: string) {
-  const sql = postgres(databaseUrl, { max: 1, prepare: false, onnotice: () => {} });
+  const sql = postgres(databaseUrl, { ...connectionOptions(databaseUrl), max: 1, onnotice: () => {} });
   await migrate(drizzle({ client: sql }), { migrationsFolder: "drizzle" });
   await sql.end();
   console.log("Migrationen eingespielt.");

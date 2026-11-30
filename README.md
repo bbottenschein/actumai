@@ -43,6 +43,17 @@ npm run seed                    # optional: Beispieldaten laden
 npm run dev
 ```
 
+## Online (Supabase + Vercel)
+
+1. **Supabase:** neues Projekt (Region Frankfurt). Unter *Connect* den **Transaction pooler**
+   (Port 6543) kopieren und das Datenbank-Passwort einsetzen. Die Data API wird nicht genutzt;
+   alle Tabellen haben Row Level Security ohne Policies.
+2. **Vercel:** Projekt aus diesem Repo importieren und als Umgebungsvariablen setzen:
+   `DATABASE_URL` (aus Schritt 1), `DEMO_PASSWORD` (lang und zufällig), optional
+   `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `AI_DAILY_LIMIT`.
+3. **Deploy.** Der Build (`npm run vercel-build`) spielt die Migrationen automatisch ein.
+4. App öffnen, mit dem Demo-Passwort anmelden, ggf. „Beispieldaten laden“.
+
 ## KI
 
 Ohne `ANTHROPIC_API_KEY` läuft die KI im **Mock-Modus**: Sie kennt nur den Beispielvertrag

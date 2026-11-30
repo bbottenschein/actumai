@@ -14,7 +14,8 @@
     "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
     "test:coverage": "vitest run --coverage --coverage.include=src/lib/engine/** --coverage.include=src/lib/format.ts --coverage.exclude=**/__tests__/**",
     "seed": "tsx --conditions=react-server --env-file-if-exists=.env.local --tsconfig tsconfig.json scripts/seed.ts",
-    "eval": "tsx --conditions=react-server --env-file-if-exists=.env.local --tsconfig tsconfig.json scripts/eval.ts"
+    "eval": "tsx --conditions=react-server --env-file-if-exists=.env.local --tsconfig tsconfig.json scripts/eval.ts",
+    "vercel-build": "npm run db:migrate && next build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
@@ -41,5 +42,8 @@
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
